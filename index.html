@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>„Jestem” – świadoma obecność i relacja z dzieckiem</title>
+  <meta name="description" content="Praktyczny kurs online dla rodziców i opiekunów, którzy chcą być bardziej obecni, reagować spokojniej i budować bezpieczną relację z dzieckiem." />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f1ede3;
+      --text: #24312a;
+      --muted: #5d6a62;
+      --accent: #4f7c67;
+      --accent-dark: #385c4c;
+      --accent-soft: #cfe0d7;
+      --line: #dde4de;
+      --warm: #8c6d4f;
+      --shadow: 0 14px 40px rgba(36, 49, 42, 0.08);
+      --radius: 22px;
+      --container: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #faf8f2 0%, #f5f1e8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 245, 240, 0.82);
+      border-bottom: 1px solid rgba(221, 228, 222, 0.8);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); background: var(--accent-dark); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+
+    .hero {
+      padding: 72px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 18px;
+    }
+
+    h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    h3 { font-size: 1.2rem; }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(241,237,227,0.96) 100%);
+      border: 1px solid rgba(221, 228, 222, 0.9);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -50px -50px auto;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle, rgba(79,124,103,0.18) 0%, rgba(79,124,103,0) 70%);
+      border-radius: 50%;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.28rem;
+      color: var(--accent-dark);
+      line-height: 1.1;
+    }
+
+    section { padding: 36px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card p:last-child,
+    .card ul:last-child { margin-bottom: 0; }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .module {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfaf7 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .module .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .step .kicker {
+      color: var(--warm);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    details p {
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #f0ece2 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 18px;
+      margin: 14px 0 18px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .price strong { font-size: 1.5rem; }
+
+    footer {
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .modules,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+      .stats { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 42px; }
+      .hero-card, .card, .module, .step, .cta-box { padding: 20px; }
+      .topbar-inner { padding: 12px 0; }
+      .btn { width: 100%; }
+      .cta-actions { display: grid; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Kurs online <span>„Jestem”</span></div>
+      <nav class="nav">
+        <a href="#dla-kogo">Dla kogo</a>
+        <a href="#co-zyskasz">Co zyskasz</a>
+        <a href="#moduly">Program</a>
+        <a href="#faq">FAQ</a>
+        <a href="#zapis" class="btn" style="padding: 10px 18px;">Dołącz do kursu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Praktyczny kurs online dla rodziców i opiekunów</div>
+          <h1>„Jestem” – świadoma obecność i relacja z dzieckiem</h1>
+          <p class="lead">
+            Kurs dla tych, którzy chcą być bardziej <strong>tu i teraz</strong> z dzieckiem,
+            reagować spokojniej i budować więź przez małe, codzienne działania.
+            Bez presji bycia idealnym rodzicem. Bez lania wody. Z naciskiem na praktykę.
+          </p>
+          <div class="cta-actions" style="display:flex; gap:12px; flex-wrap:wrap; margin: 8px 0 16px;">
+            <a class="btn" href="#zapis">Chcę dołączyć do kursu</a>
+            <a class="btn btn-secondary" href="#moduly">Zobacz program</a>
+          </div>
+          <ul class="bullet-list">
+            <li>nauczysz się regulować siebie zamiast kontrolować dziecko,</li>
+            <li>zaczniesz lepiej rozumieć, co zachowanie dziecka naprawdę komunikuje,</li>
+            <li>wprowadzisz mikronawyki i mikrorytuały, które wzmacniają więź.</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card">
+          <h3>To kurs dla Ciebie, jeśli chcesz:</h3>
+          <ul class="checklist">
+            <li>być bardziej obecnym rodzicem, a mniej tylko „ogarniaczem codzienności”,</li>
+            <li>spokojniej reagować w poranku, konflikcie, odmowie i zmęczeniu,</li>
+            <li>stawiać granice bez krzyku, presji i walki,</li>
+            <li>budować relację przez zwykłe momenty dnia.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><strong>7</strong><span>praktycznych modułów</span></div>
+            <div class="stat"><strong>60–70%</strong><span>praktyki i ćwiczeń</span></div>
+            <div class="stat"><strong>100%</strong><span>online, we własnym tempie</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="dla-kogo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nie musisz być idealnym rodzicem, żeby budować dobrą relację</h2>
+          <p class="lead">
+            Ten kurs powstał dla rodziców i opiekunów, którzy chcą mniej napięcia w codzienności
+            i więcej kontaktu z dzieckiem — bez wchodzenia w język diagnoz, presji i „technik wychowawczych”.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ten kurs jest dla Ciebie, jeśli:</h3>
+            <ul class="checklist">
+              <li>łapiesz się na tym, że reagujesz ostrzej, niż chcesz,</li>
+              <li>chcesz budować więź nie tylko przez zasady, ale przez obecność,</li>
+              <li>szukasz praktycznego, życiowego podejścia do relacji z dzieckiem,</li>
+              <li>chcesz szybciej wracać do spokoju w trudnych momentach,</li>
+              <li>potrzebujesz małych kroków, które da się wdrożyć w zwykłym dniu.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>To nie jest kurs, który:</h3>
+            <ul class="checklist">
+              <li>uczy, jak „naprawić dziecko”,</li>
+              <li>obiecuje zero konfliktów i idealne dni,</li>
+              <li>stawia na moralizowanie albo nadmierną teorię,</li>
+              <li>ocenia rodzica zamiast wspierać go w powrocie do siebie.</li>
+            </ul>
+            <div class="pill-row">
+              <div class="pill">ciepło i konkretnie</div>
+              <div class="pill">praktyka ponad teorię</div>
+              <div class="pill">najpierw reguluję siebie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="co-zyskasz">
+      <div class="container">
+        <div class="section-head">
+          <h2>Co zyskasz dzięki kursowi?</h2>
+          <p class="lead">
+            Zamiast kolejnych metod dostajesz prosty i głęboki kierunek: <strong>najpierw wracam do siebie</strong>,
+            żeby potem inaczej wracać do dziecka.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Po kursie możesz zauważyć, że:</h3>
+            <ul class="checklist">
+              <li>szybciej rozpoznajesz moment, gdy wchodzisz w napięcie,</li>
+              <li>potrafisz częściej zatrzymać automatyczną reakcję,</li>
+              <li>mniej walczysz, a częściej spokojnie prowadzisz,</li>
+              <li>jaśniej stawiasz granice bez krzyku i zawstydzania,</li>
+              <li>codzienność zaczyna bardziej wspierać więź niż ją osłabiać.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Na czym opiera się kurs?</h3>
+            <p>
+              Kurs jest inspirowany ideami prof. Mariana Mazura i doc. Józefa Kosseckiego,
+              przełożonymi na prosty język codziennej relacji z dzieckiem.
+            </p>
+            <ul class="checklist">
+              <li><strong>samosterowanie zamiast sterowania</strong> – najpierw wpływam na siebie,</li>
+              <li><strong>homeostaza i równowaga</strong> – trudne zachowanie często jest sygnałem przeciążenia,</li>
+              <li><strong>relacja jako układ dynamiczny</strong> – mój stan wpływa na cały kontakt,</li>
+              <li><strong>informacja zamiast przymusu</strong> – jasny, spokojny komunikat działa lepiej niż nacisk.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="moduly">
+      <div class="container">
+        <div class="section-head">
+          <h2>Program kursu – 7 modułów krok po kroku</h2>
+          <p class="lead">
+            Każdy moduł łączy krótkie wprowadzenie, scenki z życia rodzinnego, ćwiczenia praktyczne,
+            mikronawyki i mikrorytuały do wdrożenia od razu.
+          </p>
+        </div>
+        <div class="modules">
+          <article class="module">
+            <div class="num">1</div>
+            <h3>Wracam do siebie</h3>
+            <p>Uczysz się rozpoznawać moment, w którym tracisz kontakt ze sobą — i wracać, zanim wejdziesz w stary schemat nacisku.</p>
+          </article>
+          <article class="module">
+            <div class="num">2</div>
+            <h3>Widzę dziecko, nie tylko zachowanie</h3>
+            <p>Zaczynasz czytać zachowanie dziecka jako informację, a nie od razu jako problem, złą wolę albo brak szacunku.</p>
+          </article>
+          <article class="module">
+            <div class="num">3</div>
+            <h3>Mniej nacisku, więcej informacji</h3>
+            <p>Dowiadujesz się, jak mówić prościej, krócej i skuteczniej — bez przeciążania dziecka i siebie.</p>
+          </article>
+          <article class="module">
+            <div class="num">4</div>
+            <h3>Granice, które niosą spokój</h3>
+            <p>Uczysz się stawiać granice bez krzyku, zawstydzania i walki o dominację.</p>
+          </article>
+          <article class="module">
+            <div class="num">5</div>
+            <h3>Kiedy jest trudno: regulacja zamiast eskalacji</h3>
+            <p>Przećwiczysz, jak reagować w momentach płaczu, złości, odmowy, przeciążenia i własnego zmęczenia.</p>
+          </article>
+          <article class="module">
+            <div class="num">6</div>
+            <h3>Małe chwile, wielka więź</h3>
+            <p>Poznasz mikrogesty, mikronawyki i mikrorytuały, które budują relację w zwykłym dniu.</p>
+          </article>
+          <article class="module">
+            <div class="num">7</div>
+            <h3>Jestem – integracja i własny styl obecności</h3>
+            <p>Zamienisz wiedzę w własny, realny sposób bycia z dzieckiem — bez presji perfekcji.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Jak wygląda nauka?</h2>
+          <p class="lead">Krótko, konkretnie i tak, żeby dało się to przejść w prawdziwym życiu rodzica.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="kicker">Krok 1</div>
+            <h3>Krótkie wideo</h3>
+            <p>Jedna główna idea, jeden przykład z życia i jedno przesunięcie myślenia.</p>
+          </div>
+          <div class="step">
+            <div class="kicker">Krok 2</div>
+            <h3>Scenka i przykład</h3>
+            <p>Stary schemat vs nowy schemat — z naciskiem na ton, tempo i obecność.</p>
+          </div>
+          <div class="step">
+            <div class="kicker">Krok 3</div>
+            <h3>Zadanie praktyczne</h3>
+            <p>Jedno konkretne ćwiczenie do wdrożenia w ciągu 24–48 godzin.</p>
+          </div>
+          <div class="step">
+            <div class="kicker">Krok 4</div>
+            <h3>Refleksja i wdrożenie</h3>
+            <p>Karta obserwacji, mikronawyk i krótkie domknięcie tego, co działa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Co otrzymujesz w ramach kursu?</h2>
+            <ul class="checklist">
+              <li>7 modułów online do przejścia krok po kroku,</li>
+              <li>krótkie lekcje wideo,</li>
+              <li>praktyczne scenki z codziennych sytuacji rodzinnych,</li>
+              <li>zadania wdrożeniowe, mikronawyki i mikrorytuały,</li>
+              <li>pytania do autorefleksji i prosty proces integracji.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Dla zabieganych rodziców</h2>
+            <p>
+              Nie potrzebujesz godzin wolnego czasu ani specjalistycznej wiedzy.
+              Potrzebujesz kilku–kilkunastu minut na lekcję i gotowości do jednego małego kroku dziennie.
+            </p>
+            <p>
+              Bo relacja z dzieckiem nie buduje się wielkimi deklaracjami.
+              Buduje się przez <strong>powtarzalne małe chwile obecności</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ</h2>
+          <p class="lead">Najczęstsze pytania przed startem kursu.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Czy ten kurs jest dla rodziców dzieci w każdym wieku?</summary>
+            <p>Tak. Główne zasady dotyczą relacji i obecności, więc łatwo dopasować je do wieku dziecka i codziennych sytuacji rodzinnych.</p>
+          </details>
+          <details>
+            <summary>Czy muszę mieć wiedzę psychologiczną?</summary>
+            <p>Nie. Kurs jest napisany prostym językiem i opiera się przede wszystkim na praktyce oraz realnych scenkach z życia.</p>
+          </details>
+          <details>
+            <summary>Czy to kurs o „bezstresowym wychowaniu”?</summary>
+            <p>Nie. To kurs o spokojnej obecności, jasnych granicach i wpływie bez nadmiernego nacisku. Nie o pobłażliwości, ale o stabilności.</p>
+          </details>
+          <details>
+            <summary>Czy jeśli czasem wybucham, ten kurs ma sens?</summary>
+            <p>Właśnie wtedy ma sens. To kurs dla rodziców prawdziwych, nie idealnych — takich, którzy chcą częściej wracać do siebie i do dziecka.</p>
+          </details>
+          <details>
+            <summary>Ile czasu potrzebuję tygodniowo?</summary>
+            <p>Zwykle wystarczy kilkanaście minut na lekcję oraz kilka minut dziennie na praktykę w zwykłych momentach dnia.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="zapis">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Zacznij budować relację z dzieckiem przez obecność</h2>
+          <p class="lead" style="margin-inline:auto;">
+            Nie musisz reagować idealnie. Wystarczy, że zaczniesz wracać do siebie trochę szybciej,
+            trochę częściej i trochę bardziej świadomie niż wczoraj.
+          </p>
+          <div class="price">
+            <span>Cena promocyjna:</span>
+            <strong>199 zł</strong>
+            <span>/ dostęp online</span>
+          </div>
+          <div class="cta-actions" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top: 8px;">
+            <a class="btn" href="https://forms.gle/CbNXBfHgDxpMMkmD7">Dołączam do kursu</a>
+            <a class="btn btn-secondary" href="mailto:rycynus4@gmail.com?subject=Kurs%20Jestem">Mam pytanie</a>
+          </div>
+          <p style="margin-top:18px; color: var(--muted); font-size:0.95rem;">
+            Start: <strong>01.07.2026</strong> • Dostęp: <strong>7 tygodni</strong> • Forma: <strong>100% online</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      „Jestem” – świadoma obecność i relacja z dzieckiem • landing page HTML przygotowany do dalszej edycji
+    </div>
+  </footer>
+</body>
+</html>
